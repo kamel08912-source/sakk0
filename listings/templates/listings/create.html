@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}إضافة إعلان جديد{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card auth-card">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <div class="auth-icon mx-auto">
+                        <i class="bi bi-house-add-fill"></i>
+                    </div>
+                    <h3 class="fw-bold">إضافة إعلان جديد</h3>
+                    <p class="text-muted">أدخل تفاصيل العقار أو الغرفة المتاحة للسكن المشترك</p>
+                </div>
+
+                <!-- خطوات نشر الإعلان -->
+                <div class="alert alert-info border-0 rounded-3 mb-4">
+                    <h6 class="fw-bold mb-2"><i class="bi bi-info-circle me-2"></i>خطوات نشر الإعلان:</h6>
+                    <ol class="mb-0 small">
+                        <li>تعبئة بيانات الإعلان (أنت هنا)</li>
+                        <li>مراجعة وموافقة الإدارة</li>
+                        <li>إتمام عملية الدفع</li>
+                        <li>نشر الإعلان للباحثين</li>
+                    </ol>
+                </div>
+
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    {% bootstrap_form form %}
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill shadow-sm">
+                            <i class="bi bi-send me-2"></i> إرسال للمراجعة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}تأكيد الانضمام{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card card-custom">
+            <div class="card-body p-5 text-center">
+                <i class="bi bi-question-circle text-primary-custom" style="font-size: 4rem;"></i>
+                <h3 class="card-title fw-bold mt-3 mb-4">تأكيد طلب الانضمام</h3>
+
+                <p class="fs-5 text-muted mb-4">
+                    هل أنت متأكد أنك تريد تقديم طلب انضمام كشريك سكن في إعلان:
+                    <br>
+                    <strong class="text-dark">"{{ listing.title }}"</strong>؟
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-3 d-md-block">
+                        <button type="submit" class="btn btn-primary-custom px-5 py-2 fw-bold">نعم، تأكيد الطلب</button>
+                        <a href="{% url 'listings:detail' listing.pk %}"
+                            class="btn btn-outline-secondary px-5 py-2 fw-bold">إلغاء</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

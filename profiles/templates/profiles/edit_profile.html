@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}تعديل الملف الشخصي{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card auth-card">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <div class="auth-icon mx-auto">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <h3 class="fw-bold">تعديل الملف الشخصي</h3>
+                    <p class="text-muted">حدّث معلوماتك الشخصية وصورتك</p>
+                </div>
+
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+
+                    <h5 class="fw-bold text-primary-custom mt-4 mb-3">
+                        <i class="bi bi-person me-2"></i> المعلومات الأساسية
+                    </h5>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {% bootstrap_field basic_form.first_name %}
+                        </div>
+                        <div class="col-md-6">
+                            {% bootstrap_field basic_form.last_name %}
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold text-primary-custom mt-4 mb-3">
+                        <i class="bi bi-card-image me-2"></i> الصورة والنبذة
+                    </h5>
+                    <hr>
+
+                    <div class="mb-3">
+                        {% bootstrap_field profile_form.profile_picture %}
+                        {% if profile_form.instance.profile_picture %}
+                        <div class="mt-2">
+                            <img src="{{ profile_form.instance.profile_picture.url }}"
+                                 alt="الصورة الحالية"
+                                 class="rounded-circle shadow-sm"
+                                 style="width: 80px; height: 80px; object-fit: cover;">
+                            <small class="text-muted me-2">الصورة الحالية</small>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% bootstrap_field profile_form.bio %}
+
+                    <h5 class="fw-bold text-primary-custom mt-4 mb-3">
+                        <i class="bi bi-geo-alt me-2"></i> معلومات التواصل
+                    </h5>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {% bootstrap_field profile_form.city %}
+                        </div>
+                        <div class="col-md-6">
+                            {% bootstrap_field profile_form.phone_number %}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <a href="{% url 'profiles:view_profile' %}" class="btn btn-outline-secondary rounded-pill px-4">
+                            <i class="bi bi-arrow-right me-1"></i> رجوع
+                        </a>
+                        <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill px-5 shadow-sm">
+                            <i class="bi bi-check-circle me-2"></i> حفظ التغييرات
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

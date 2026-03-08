@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}سكن ماتش — منصة السكن المشترك في المملكة العربية السعودية{% endblock %}
+
+{% block content %}
+<!-- Hero Section (full-width trick: close container, reopen after) -->
+</div>
+<div class="hero-section text-center">
+    <div class="container position-relative" style="z-index: 2;">
+        <h1 class="display-4 fw-bolder mb-3 text-white">ابحث عن شريك السكن المناسب لك</h1>
+        <p class="lead fw-normal mb-4 mx-auto text-white" style="max-width: 750px; opacity: 0.93; font-size: 1.25rem;">
+            منصة سعودية متخصصة في السكن المشترك تساعدك في العثور على شريك سكن
+            يتوافق مع عاداتك اليومية وميزانيتك — بخصوصية تامة وفصل صارم.
+        </p>
+        <p class="text-white-50 mb-5" style="font-size: 0.95rem;">
+            مصممة للطلاب والموظفين في جميع مدن المملكة
+        </p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+            <a class="btn btn-lg px-5 py-3 rounded-pill shadow-lg fw-bold"
+                style="background-color: #fff; color: #00796B;" href="{% url 'accounts:register' %}">
+                <i class="bi bi-person-add me-2"></i> سجّل مجاناً الآن
+            </a>
+            <a class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill fw-bold" href="{% url 'accounts:login' %}">
+                <i class="bi bi-box-arrow-in-right me-2"></i> تسجيل الدخول
+            </a>
+        </div>
+    </div>
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.15);"></div>
+</div>
+<div class="container">
+
+    <!-- ========================================
+         Section: How It Works (كيف تعمل المنصة)
+         ======================================== -->
+    <div class="text-center mt-5 pt-4">
+        <h2 class="fw-bold mb-2" style="color: #00796B;">كيف تعمل المنصة؟</h2>
+        <p class="text-muted mb-5" style="max-width: 600px; margin: 0 auto;">ثلاث خطوات بسيطة تفصلك عن إيجاد شريك السكن المثالي</p>
+    </div>
+    <div class="row text-center mb-5 pb-4">
+        <div class="col-md-4 mb-4 mb-md-0">
+            <div class="p-4 position-relative">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 80px; height: 80px; background: linear-gradient(135deg, #00796B, #0D47A1); color: #fff; font-size: 2rem;">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <span class="position-absolute badge rounded-pill bg-warning text-dark fw-bold" style="top: 10px; font-size: 0.85rem;">الخطوة 1</span>
+                <h5 class="fw-bold mt-2 mb-3">أنشئ حسابك</h5>
+                <p class="text-muted">سجّل حساباً جديداً واختر دورك: باحث عن سكن، مستضيف لديه غرفة شاغرة، أو مالك عقار. التسجيل مجاني ويستغرق أقل من دقيقة.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4 mb-md-0">
+            <div class="p-4 position-relative">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 80px; height: 80px; background: linear-gradient(135deg, #00796B, #0D47A1); color: #fff; font-size: 2rem;">
+                    <i class="bi bi-clipboard-check-fill"></i>
+                </div>
+                <span class="position-absolute badge rounded-pill bg-warning text-dark fw-bold" style="top: 10px; font-size: 0.85rem;">الخطوة 2</span>
+                <h5 class="fw-bold mt-2 mb-3">أكمل استبيان التوافق</h5>
+                <p class="text-muted">أجب على أسئلة بسيطة حول عاداتك اليومية: التدخين، النوم، النظافة، النشاط الاجتماعي، والميزانية. إجاباتك تساعدنا في إيجاد الشريك الأنسب لك.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 position-relative">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 80px; height: 80px; background: linear-gradient(135deg, #00796B, #0D47A1); color: #fff; font-size: 2rem;">
+                    <i class="bi bi-house-check-fill"></i>
+                </div>
+                <span class="position-absolute badge rounded-pill bg-warning text-dark fw-bold" style="top: 10px; font-size: 0.85rem;">الخطوة 3</span>
+                <h5 class="fw-bold mt-2 mb-3">تصفّح وتقدّم</h5>
+                <p class="text-muted">استعرض الإعلانات المتوافقة معك مع نسب توافق دقيقة لكل إعلان. تقدّم بطلب انضمام وانتظر موافقة المستضيف، ثم تبدأ محادثة جماعية.</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- ========================================
+         Section: Features (مميزات المنصة)
+         ======================================== -->
+    <div class="text-center mt-5 pt-2">
+        <h2 class="fw-bold mb-2" style="color: #00796B;">مميزات المنصة</h2>
+        <p class="text-muted mb-5" style="max-width: 600px; margin: 0 auto;">صُممت سكن ماتش لتلبي احتياجات السكن المشترك في المملكة العربية السعودية</p>
+    </div>
+    <div class="row text-center mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-white rounded-4 shadow-sm h-100 border border-light">
+                <i class="bi bi-stars fs-1 text-primary-custom mb-3 d-block"></i>
+                <h5 class="fw-bold mb-3">توافق ذكي ودقيق</h5>
+                <p class="text-muted">نظام مطابقة متقدم يقيّم مدى توافقك مع شركاء السكن المحتملين بناءً على عاداتك اليومية وميزانيتك، لتحصل على أفضل تجربة سكن مشترك.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-white rounded-4 shadow-sm h-100 border border-light">
+                <i class="bi bi-gender-ambiguous fs-1 text-primary-custom mb-3 d-block"></i>
+                <h5 class="fw-bold mb-3">خصوصية وفصل تام</h5>
+                <p class="text-muted">المنصة تفصل بين المستخدمين حسب الجنس بشكل تام. لن تظهر لك إعلانات الطرف الآخر أبداً، مما يضمن تجربة آمنة ومريحة تتوافق مع قيم المجتمع السعودي.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-white rounded-4 shadow-sm h-100 border border-light">
+                <i class="bi bi-shield-check fs-1 text-primary-custom mb-3 d-block"></i>
+                <h5 class="fw-bold mb-3">تواصل آمن عبر المنصة</h5>
+                <p class="text-muted">جميع المحادثات تتم داخل المنصة مع حماية تلقائية لمعلوماتك الشخصية، لتضمن تواصلاً مريحاً وآمناً مع شركاء السكن.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-white rounded-4 shadow-sm h-100 border border-light">
+                <i class="bi bi-check2-circle fs-1 text-primary-custom mb-3 d-block"></i>
+                <h5 class="fw-bold mb-3">إعلانات مراجَعة</h5>
+                <p class="text-muted">كل إعلان يمر بمراجعة إدارية قبل النشر لضمان جودة المحتوى وصحة المعلومات. لا يظهر الإعلان للباحثين إلا بعد موافقة المشرف.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-white rounded-4 shadow-sm h-100 border border-light">
+                <i class="bi bi-people fs-1 text-primary-custom mb-3 d-block"></i>
+                <h5 class="fw-bold mb-3">مطابقة مع جميع السكان</h5>
+                <p class="text-muted">النظام لا يكتفي بمطابقتك مع المستضيف فقط، بل يتأكد من توافقك مع جميع السكان الحاليين لضمان بيئة سكنية منسجمة للجميع.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-white rounded-4 shadow-sm h-100 border border-light">
+                <i class="bi bi-chat-dots fs-1 text-primary-custom mb-3 d-block"></i>
+                <h5 class="fw-bold mb-3">محادثات جماعية</h5>
+                <p class="text-muted">عند اكتمال سعة الإعلان، تُنشأ محادثة جماعية تلقائياً تضم المستضيف وجميع الأعضاء المقبولين للتنسيق والتواصل بسهولة.</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- ========================================
+         Section: User Roles (أنواع المستخدمين)
+         ======================================== -->
+    <div class="text-center mt-5 pt-2">
+        <h2 class="fw-bold mb-2" style="color: #00796B;">مَن يستفيد من المنصة؟</h2>
+        <p class="text-muted mb-5" style="max-width: 600px; margin: 0 auto;">ثلاثة أدوار مختلفة تلبي جميع احتياجات السكن المشترك</p>
+    </div>
+    <div class="row mb-5 pb-4">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header text-center text-white py-3" style="background: linear-gradient(135deg, #00796B, #00897B);">
+                    <i class="bi bi-search fs-2 d-block mb-1"></i>
+                    <h5 class="fw-bold mb-0">الباحث عن سكن</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>تصفّح الإعلانات المتوافقة</li>
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>رؤية نسب التوافق التفصيلية</li>
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>التقدّم بطلبات انضمام</li>
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>المشاركة في المحادثات الجماعية</li>
+                        <li><i class="bi bi-check-lg text-success me-2"></i>حد أقصى 5 طلبات يومياً</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header text-center text-white py-3" style="background: linear-gradient(135deg, #0D47A1, #1565C0);">
+                    <i class="bi bi-house-door fs-2 d-block mb-1"></i>
+                    <h5 class="fw-bold mb-0">المستضيف</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>إنشاء إعلانات «أبحث عن شريك سكن»</li>
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>إدارة طلبات الانضمام (قبول/رفض)</li>
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>رؤية نسب توافق المتقدمين</li>
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>التواصل مع الأعضاء المقبولين</li>
+                        <li><i class="bi bi-check-lg text-success me-2"></i>الإعلان يُغلق تلقائياً عند اكتمال السعة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header text-center text-white py-3" style="background: linear-gradient(135deg, #E65100, #F57C00);">
+                    <i class="bi bi-building fs-2 d-block mb-1"></i>
+                    <h5 class="fw-bold mb-0">مالك العقار</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>إنشاء إعلانات وحدات سكنية كاملة</li>
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>عرض العقارات المتاحة للباحثين</li>
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>لا يحتاج لاستبيان التوافق</li>
+                        <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>إدارة إعلاناته من لوحة خاصة</li>
+                        <li><i class="bi bi-check-lg text-success me-2"></i>إعلانات مراجَعة ومعتمدة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- ========================================
+         Section: CTA (دعوة للتسجيل)
+         ======================================== -->
+    <div class="text-center my-5 py-5">
+        <div class="p-5 rounded-4" style="background: linear-gradient(135deg, rgba(0,121,107,0.08), rgba(13,71,161,0.08));">
+            <h3 class="fw-bold mb-3" style="color: #00796B;">مستعد لإيجاد شريك السكن المناسب؟</h3>
+            <p class="text-muted mb-4 mx-auto" style="max-width: 500px;">
+                سجّل الآن مجاناً وأكمل استبيان التوافق لتبدأ في استعراض الإعلانات المتوافقة معك.
+            </p>
+            <a class="btn btn-lg px-5 py-3 rounded-pill shadow fw-bold text-white"
+                style="background: linear-gradient(135deg, #00796B, #0D47A1);"
+                href="{% url 'accounts:register' %}">
+                <i class="bi bi-rocket-takeoff me-2"></i> ابدأ الآن
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer note -->
+    <div class="text-center text-muted pb-4" style="font-size: 0.85rem;">
+        <p class="mb-0">سكن ماتش — مشروع تخرج جامعي</p>
+    </div>
+
+{% endblock %}

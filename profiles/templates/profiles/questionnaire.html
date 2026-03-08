@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}استبيان نمط الحياة والميزانية{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card auth-card">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <div class="auth-icon mx-auto">
+                        <i class="bi bi-clipboard-check-fill"></i>
+                    </div>
+                    <h3 class="fw-bold">استبيان نمط الحياة</h3>
+                    {% if is_first_time %}
+                    <div class="alert alert-info border-0 rounded-3 mt-3">
+                        <i class="bi bi-info-circle me-2"></i>
+                        هذه الخطوة مطلوبة لمرة واحدة فقط. أكمل الاستبيان لتتمكن من تصفح المنصة والبحث عن شريك سكن متوافق معك.
+                    </div>
+                    {% else %}
+                    <p class="text-muted">يمكنك تحديث تفضيلاتك في أي وقت لتحسين نتائج التوافق.</p>
+                    {% endif %}
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <h5 class="fw-bold text-primary-custom mt-4 mb-3">
+                        <i class="bi bi-heart-pulse me-2"></i> تفضيلات نمط الحياة
+                    </h5>
+                    <hr>
+                    <div class="row">
+                        {% for field in form %}
+                            {% if field.name != 'budget_min' and field.name != 'budget_max' %}
+                            <div class="col-md-6">
+                                {% bootstrap_field field %}
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <h5 class="fw-bold text-primary-custom mt-4 mb-3">
+                        <i class="bi bi-cash-stack me-2"></i> الميزانية (بالريال السعودي)
+                    </h5>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {% bootstrap_field form.budget_min %}
+                        </div>
+                        <div class="col-md-6">
+                            {% bootstrap_field form.budget_max %}
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-5">
+                        <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill shadow-sm">
+                            <i class="bi bi-check-circle me-2"></i> حفظ ومتابعة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if is_own_profile %}ملفي الشخصي{% else %}ملف {{ profile_user.first_name|default:profile_user.username }}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-10">
+        <!-- رأس الملف الشخصي -->
+        <div class="card card-custom mb-4">
+            <div class="card-body p-4 p-md-5">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        {% if profile.profile_picture %}
+                        <img src="{{ profile.profile_picture.url }}"
+                             alt="صورة {{ profile_user.username }}"
+                             class="rounded-circle shadow-sm"
+                             style="width: 120px; height: 120px; object-fit: cover;">
+                        {% else %}
+                        <div class="rounded-circle bg-primary-custom d-flex align-items-center justify-content-center shadow-sm"
+                             style="width: 120px; height: 120px;">
+                            <i class="bi bi-person-fill text-white" style="font-size: 3.5rem;"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="col">
+                        <h2 class="fw-bold mb-1">
+                            {{ profile_user.first_name }} {{ profile_user.last_name }}
+                            {% if not profile_user.first_name %}{{ profile_user.username }}{% endif %}
+                        </h2>
+                        <div class="d-flex flex-wrap gap-2 mb-2">
+                            <span class="badge bg-primary-custom rounded-pill px-3 py-2">
+                                <i class="bi bi-person-badge me-1"></i> {{ profile_user.get_role_display }}
+                            </span>
+                            <span class="badge bg-secondary rounded-pill px-3 py-2">
+                                <i class="bi bi-gender-ambiguous me-1"></i> {{ profile_user.get_gender_display }}
+                            </span>
+                            {% if profile.city %}
+                            <span class="badge bg-info rounded-pill px-3 py-2">
+                                <i class="bi bi-geo-alt me-1"></i> {{ profile.get_city_display }}
+                            </span>
+                            {% endif %}
+                        </div>
+                        {% if profile.bio %}
+                        <p class="text-muted mb-0 mt-2">{{ profile.bio }}</p>
+                        {% endif %}
+                    </div>
+                    {% if is_own_profile %}
+                    <div class="col-auto">
+                        <a href="{% url 'profiles:edit_profile' %}" class="btn btn-outline-custom rounded-pill px-4">
+                            <i class="bi bi-pencil-square me-1"></i> تعديل الملف
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- معلومات الحساب -->
+            <div class="col-md-6 mb-4">
+                <div class="card card-custom h-100">
+                    <div class="card-header card-header-custom">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-info-circle me-2 text-primary-custom"></i> معلومات الحساب</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <small class="text-muted d-block">اسم المستخدم</small>
+                            <span class="fw-bold">{{ profile_user.username }}</span>
+                        </div>
+                        {% if is_own_profile %}
+                        <div class="mb-3">
+                            <small class="text-muted d-block">البريد الإلكتروني</small>
+                            <span class="fw-bold">{{ profile_user.email|default:"لم يُحدد" }}</span>
+                        </div>
+                        {% if profile.phone_number %}
+                        <div class="mb-3">
+                            <small class="text-muted d-block">رقم الجوال</small>
+                            <span class="fw-bold" dir="ltr">{{ profile.phone_number }}</span>
+                        </div>
+                        {% endif %}
+                        {% endif %}
+                        <div class="mb-3">
+                            <small class="text-muted d-block">تاريخ الانضمام</small>
+                            <span class="fw-bold">{{ profile_user.date_joined|date:"Y/m/d" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- استبيان نمط الحياة -->
+            {% if questionnaire %}
+            <div class="col-md-6 mb-4">
+                <div class="card card-custom h-100">
+                    <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-clipboard-check me-2 text-primary-custom"></i> تفضيلات نمط الحياة</h5>
+                        {% if is_own_profile and profile_user.is_gatekeeper_required %}
+                        <a href="{% url 'profiles:questionnaire' %}" class="btn btn-sm btn-outline-custom rounded-pill px-3">
+                            <i class="bi bi-pencil me-1"></i> تعديل
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small class="text-muted">التدخين</small>
+                                <small class="fw-bold">{{ questionnaire.get_smoking_preference_display }}</small>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-primary-custom" style="width: {% widthratio questionnaire.smoking_preference 5 100 %}%;"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small class="text-muted">عادات النوم</small>
+                                <small class="fw-bold">{{ questionnaire.get_sleeping_habit_display }}</small>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-primary-custom" style="width: {% widthratio questionnaire.sleeping_habit 5 100 %}%;"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small class="text-muted">النظافة</small>
+                                <small class="fw-bold">{{ questionnaire.get_cleanliness_level_display }}</small>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-primary-custom" style="width: {% widthratio questionnaire.cleanliness_level 5 100 %}%;"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small class="text-muted">النشاط الاجتماعي</small>
+                                <small class="fw-bold">{{ questionnaire.get_social_activity_display }}</small>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-primary-custom" style="width: {% widthratio questionnaire.social_activity 5 100 %}%;"></div>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">الميزانية الشهرية</small>
+                            <small class="fw-bold">{{ questionnaire.budget_min }} - {{ questionnaire.budget_max }} ر.س</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% elif is_own_profile and profile_user.is_gatekeeper_required %}
+            <div class="col-md-6 mb-4">
+                <div class="card card-custom h-100">
+                    <div class="card-body p-4 text-center">
+                        <i class="bi bi-clipboard-x text-muted d-block mb-3" style="font-size: 3rem;"></i>
+                        <h5 class="fw-bold">لم تكمل الاستبيان بعد</h5>
+                        <p class="text-muted">أكمل استبيان نمط الحياة لتحسين نتائج التوافق.</p>
+                        <a href="{% url 'profiles:questionnaire' %}" class="btn btn-primary-custom rounded-pill px-4">
+                            إكمال الاستبيان
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

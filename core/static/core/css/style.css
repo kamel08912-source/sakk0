@@ -1,0 +1,234 @@
+/* ========================================
+   SakanMatch Design System
+   ======================================== */
+
+/* Modern Color Palette */
+:root {
+    --sm-primary: #00796B;
+    --sm-primary-dark: #004D40;
+    --sm-primary-light: #B2DFDB;
+    --sm-secondary: #0D47A1;
+    --sm-accent: #FFC107;
+    --sm-background: #F4F7F6;
+    --sm-text-dark: #212529;
+    --sm-text-muted: #6C757D;
+    --sm-white: #FFFFFF;
+    --sm-border: #e8ecef;
+    --sm-success: #2E7D32;
+    --sm-danger: #C62828;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--sm-background);
+    color: var(--sm-text-dark);
+}
+
+/* ========================================
+   Navbar
+   ======================================== */
+.navbar-custom {
+    background-color: var(--sm-white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    padding: 0.75rem 0;
+}
+
+.navbar-custom .navbar-brand {
+    color: var(--sm-primary);
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+.navbar-custom .nav-link {
+    color: var(--sm-text-dark);
+    font-weight: 500;
+    transition: color 0.2s ease;
+    padding: 0.5rem 1rem;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+    color: var(--sm-primary);
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+.btn-primary-custom {
+    background-color: var(--sm-primary);
+    border-color: var(--sm-primary);
+    color: #fff !important;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-primary-custom:hover,
+.btn-primary-custom:focus,
+.btn-primary-custom:active {
+    background-color: var(--sm-primary-dark) !important;
+    border-color: var(--sm-primary-dark) !important;
+    color: #fff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 121, 107, 0.3);
+}
+
+.btn-outline-custom {
+    color: var(--sm-primary);
+    border: 2px solid var(--sm-primary);
+    background-color: transparent;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover,
+.btn-outline-custom:focus,
+.btn-outline-custom:active {
+    background-color: var(--sm-primary) !important;
+    border-color: var(--sm-primary) !important;
+    color: #fff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 121, 107, 0.3);
+}
+
+/* ========================================
+   Cards
+   ======================================== */
+.card-custom {
+    border: 1px solid var(--sm-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    background-color: var(--sm-white);
+}
+
+.card-custom:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card-header-custom {
+    background-color: var(--sm-white);
+    border-bottom: 2px solid #f0f0f0;
+    padding: 1rem 1.25rem;
+}
+
+/* ========================================
+   Hero Section
+   ======================================== */
+.hero-section {
+    background: linear-gradient(135deg, rgba(0, 121, 107, 0.95) 0%, rgba(13, 71, 161, 0.95) 100%),
+        url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+    color: var(--sm-white);
+    padding: 6rem 0;
+    position: relative;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.text-primary-custom {
+    color: var(--sm-primary) !important;
+}
+
+.bg-primary-custom {
+    background-color: var(--sm-primary) !important;
+}
+
+/* ========================================
+   Empty States
+   ======================================== */
+.empty-state {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: var(--sm-white);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* ========================================
+   Form Styling
+   ======================================== */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--sm-primary);
+    box-shadow: 0 0 0 0.2rem rgba(0, 121, 107, 0.15);
+}
+
+/* ========================================
+   Auth Pages (Login/Register)
+   ======================================== */
+.auth-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.auth-card .card-body {
+    padding: 2.5rem;
+}
+
+.auth-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sm-primary), var(--sm-secondary));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ========================================
+   Chat Bubbles (Messaging)
+   ======================================== */
+.chat-bubble {
+    max-width: 75%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+}
+
+.chat-bubble-sent {
+    background-color: var(--sm-primary);
+    color: #fff;
+    margin-inline-start: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-bubble-received {
+    background-color: #f1f3f5;
+    color: var(--sm-text-dark);
+    margin-inline-end: auto;
+    border-bottom-left-radius: 4px;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 4rem 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .auth-card .card-body {
+        padding: 1.5rem;
+    }
+}

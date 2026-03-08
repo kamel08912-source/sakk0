@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}لوحة التحكم - طلباتي{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5 mt-3">
+    <div class="col-12">
+        <h2 class="fw-bold text-primary-custom mb-1"><i class="bi bi-person-lines-fill me-2"></i> طلبات الانضمام الخاصة
+            بي</h2>
+        <p class="text-muted mb-0">متابعة حالة الطلبات التي قمت بإرسالها للإعلانات</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        {% if requests %}
+        <div class="card card-custom border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-muted">
+                        <tr>
+                            <th scope="col" class="ps-4">الإعلان</th>
+                            <th scope="col">المالك</th>
+                            <th scope="col">تاريخ الطلب</th>
+                            <th scope="col">الحالة</th>
+                            <th scope="col" class="text-end pe-4">عرض</th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-top-0">
+                        {% for req in requests %}
+                        <tr>
+                            <td class="ps-4 fw-bold">
+                                <a href="{% url 'listings:detail' req.listing.pk %}"
+                                    class="text-decoration-none text-dark">{{ req.listing.title }}</a>
+                            </td>
+                            <td>{{ req.listing.owner.first_name }} {{ req.listing.owner.last_name }}</td>
+                            <td class="text-muted small">{{ req.created_at|date:"Y/m/d H:i" }}</td>
+                            <td>
+                                {% if req.status == 'pending' %}
+                                <span class="badge bg-warning text-dark rounded-pill px-3 py-2"><i
+                                        class="bi bi-hourglass-split me-1"></i>قيد الانتظار</span>
+                                {% elif req.status == 'accepted' %}
+                                <span class="badge bg-success rounded-pill px-3 py-2"><i
+                                        class="bi bi-check-circle-fill me-1"></i>مقبول</span>
+                                {% elif req.status == 'rejected' %}
+                                <span class="badge bg-danger rounded-pill px-3 py-2"><i
+                                        class="bi bi-x-circle me-1"></i>مرفوض</span>
+                                {% elif req.status == 'cancelled' %}
+                                <span class="badge bg-secondary rounded-pill px-3 py-2"><i
+                                        class="bi bi-slash-circle me-1"></i>ملغي</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end pe-4">
+                                <a href="{% url 'listings:detail' req.listing.pk %}"
+                                    class="btn btn-sm btn-outline-primary-custom rounded-pill px-3">عرض الإعلان</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state border border-light mx-auto mt-4 shadow-sm" style="max-width: 500px;">
+            <i class="bi bi-inbox text-primary-custom opacity-50" style="font-size: 5rem;"></i>
+            <h4 class="mt-4 fw-bold">لا توجد طلبات بعد</h4>
+            <p class="text-muted mt-2 mb-4">لم تقم بإرسال أي طلبات انضمام لأي إعلان حتى الآن.</p>
+            <a href="{% url 'listings:list' %}" class="btn btn-primary-custom px-4 rounded-pill">تصفح الإعلانات
+                المتاحة</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

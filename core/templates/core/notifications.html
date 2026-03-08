@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}الإشعارات{% endblock %}
+
+{% block content %}
+<div class="row mt-3 mb-4">
+    <div class="col">
+        <h2 class="fw-bold text-primary-custom mb-1"><i class="bi bi-bell me-2"></i> الإشعارات</h2>
+        <p class="text-muted mb-0">جميع الإشعارات الواردة</p>
+    </div>
+</div>
+
+{% if notifications %}
+<div class="list-group">
+    {% for notification in notifications %}
+    <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-start py-3 {% if not notification.is_read %}bg-light border-start border-primary border-3{% endif %}">
+        <div class="d-flex align-items-start">
+            <!-- Notification type icon -->
+            {% if notification.notification_type == 'request_accepted' %}
+            <i class="bi bi-check-circle-fill text-success fs-4 me-3 mt-1"></i>
+            {% elif notification.notification_type == 'request_rejected' %}
+            <i class="bi bi-x-circle-fill text-danger fs-4 me-3 mt-1"></i>
+            {% elif notification.notification_type == 'listing_rejected' %}
+            <i class="bi bi-slash-circle-fill text-danger fs-4 me-3 mt-1"></i>
+            {% else %}
+            <i class="bi bi-info-circle-fill text-info fs-4 me-3 mt-1"></i>
+            {% endif %}
+
+            <div>
+                <p class="mb-1 fw-semibold">{{ notification.message }}</p>
+                <small class="text-muted">
+                    <i class="bi bi-clock me-1"></i>
+                    {{ notification.created_at|timesince }} مضت
+                </small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center border rounded-3 mx-auto mt-5 p-5 shadow-sm" style="max-width: 500px;">
+    <i class="bi bi-bell-slash text-muted" style="font-size: 3rem; opacity: 0.5;"></i>
+    <h5 class="mt-3 fw-bold">لا توجد إشعارات</h5>
+    <p class="text-muted mt-2 mb-0">ستظهر الإشعارات هنا عند وجود تحديثات جديدة.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}إنشاء حساب جديد{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card auth-card">
+            <div class="card-body text-center">
+                <div class="auth-icon mx-auto">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <h3 class="fw-bold mb-1">إنشاء حساب جديد</h3>
+                <p class="text-muted mb-4">انضم الآن وابدأ البحث عن شريك السكن المثالي</p>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% bootstrap_form form %}
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill shadow-sm">
+                            <i class="bi bi-person-check me-2"></i> إنشاء الحساب
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer bg-white border-0 text-center text-muted py-3">
+                لديك حساب بالفعل؟
+                <a href="{% url 'accounts:login' %}" class="fw-bold text-primary-custom text-decoration-none">
+                    سجل الدخول هنا
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}المحادثات{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5 mt-3">
+    <div class="col-12">
+        <h2 class="fw-bold text-primary-custom mb-1"><i class="bi bi-chat-dots-fill me-2"></i> المحادثات الخاصة بك</h2>
+        <p class="text-muted mb-0">تواصل مع شركاء السكن المحتملين لإعلاناتك المشتركة</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-md-8 mx-auto">
+        {% if threads %}
+        <div class="list-group list-group-flush shadow-sm rounded-4 mb-4">
+            {% for thread in threads %}
+            <a href="{% url 'messaging:thread_detail' thread.pk %}"
+                class="list-group-item list-group-item-action d-flex align-items-center p-4 border-bottom">
+                <div class="flex-shrink-0 me-3 ms-2">
+                    <div class="bg-primary-custom text-white d-flex align-items-center justify-content-center rounded-circle"
+                        style="width: 50px; height: 50px;">
+                        <i class="bi bi-house-door-fill fs-5"></i>
+                    </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1 fw-bold text-dark">{{ thread.listing.title }}</h5>
+                        <small class="text-muted">{{ thread.updated_at|date:"Y/m/d" }}</small>
+                    </div>
+                    <p class="mb-1 text-muted small text-truncate" style="max-width: 80%;">
+                        {% with last_msg=thread.messages.last %}
+                            {% if last_msg %}
+                                <span class="fw-bold">{{ last_msg.sender.username }}:</span> {{ last_msg.content|truncatechars:50 }}
+                            {% else %}
+                                لا توجد رسائل بعد، ابدأ المحادثة.
+                            {% endif %}
+                        {% endwith %}
+                    </p>
+                    <small class="text-muted">
+                        <i class="bi bi-people-fill me-1"></i> {{ thread.participants.count }} أعضاء
+                    </small>
+                </div>
+                <div class="ms-3">
+                    <i class="bi bi-chevron-left text-muted opacity-50"></i>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state text-center border border-light mx-auto mt-4 p-5 rounded-4 bg-white shadow-sm"
+            style="max-width: 500px;">
+            <i class="bi bi-chat-heart text-primary-custom opacity-50" style="font-size: 5rem;"></i>
+            <h4 class="mt-4 fw-bold">لا توجد محادثات بعد</h4>
+            <p class="text-muted mt-2 mb-4">ستظهر هنا المحادثات الجماعية عند قبول طلبات الانضمام للإعلانات.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

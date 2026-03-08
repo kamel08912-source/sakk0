@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block title %}إعلاناتي{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-4 mt-3">
+    <div class="col-md-8">
+        <h2 class="fw-bold text-primary-custom mb-1"><i class="bi bi-collection me-2"></i> إعلاناتي</h2>
+        <p class="text-muted mb-0">متابعة حالة جميع إعلاناتك العقارية</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="{% url 'listings:create' %}" class="btn btn-primary-custom btn-sm px-3 rounded-pill shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i> إضافة إعلان جديد
+        </a>
+    </div>
+</div>
+
+{% if listings %}
+
+<!-- Status tab navigation -->
+<ul class="nav nav-tabs mb-4" id="listingsTabs" role="tablist">
+    {% if grouped.active %}
+    <li class="nav-item" role="presentation">
+        <button class="nav-link {% if grouped.active %}active{% endif %}" id="active-tab"
+            data-bs-toggle="tab" data-bs-target="#active-pane" type="button" role="tab"
+            aria-controls="active-pane" aria-selected="{% if grouped.active %}true{% else %}false{% endif %}">
+            <i class="bi bi-check-circle text-success me-1"></i> نشطة
+            <span class="badge bg-success rounded-pill ms-1">{{ grouped.active|length }}</span>
+        </button>
+    </li>
+    {% endif %}
+
+    {% if grouped.full %}
+    <li class="nav-item" role="presentation">
+        <button class="nav-link {% if not grouped.active and grouped.full %}active{% endif %}" id="full-tab"
+            data-bs-toggle="tab" data-bs-target="#full-pane" type="button" role="tab"
+            aria-controls="full-pane" aria-selected="false">
+            <i class="bi bi-people-fill text-danger me-1"></i> مكتملة
+            <span class="badge bg-danger rounded-pill ms-1">{{ grouped.full|length }}</span>
+        </button>
+    </li>
+    {% endif %}
+
+    {% if grouped.pending_review %}
+    <li class="nav-item" role="presentation">
+        <button class="nav-link {% if not grouped.active and not grouped.full and grouped.pending_review %}active{% endif %}" id="pending-review-tab"
+            data-bs-toggle="tab" data-bs-target="#pending-review-pane" type="button" role="tab"
+            aria-controls="pending-review-pane" aria-selected="false">
+            <i class="bi bi-hourglass-split text-info me-1"></i> بانتظار المراجعة
+            <span class="badge bg-info rounded-pill ms-1">{{ grouped.pending_review|length }}</span>
+        </button>
+    </li>
+    {% endif %}
+
+    {% if grouped.pending_payment %}
+    <li class="nav-item" role="presentation">
+        <button class="nav-link {% if not grouped.active and not grouped.full and not grouped.pending_review and grouped.pending_payment %}active{% endif %}" id="pending-payment-tab"
+            data-bs-toggle="tab" data-bs-target="#pending-payment-pane" type="button" role="tab"
+            aria-controls="pending-payment-pane" aria-selected="false">
+            <i class="bi bi-credit-card text-warning me-1"></i> بانتظار الدفع
+            <span class="badge bg-warning text-dark rounded-pill ms-1">{{ grouped.pending_payment|length }}</span>
+        </button>
+    </li>
+    {% endif %}
+
+    {% if grouped.rejected %}
+    <li class="nav-item" role="presentation">
+        <button class="nav-link {% if not grouped.active and not grouped.full and not grouped.pending_review and not grouped.pending_payment and grouped.rejected %}active{% endif %}" id="rejected-tab"
+            data-bs-toggle="tab" data-bs-target="#rejected-pane" type="button" role="tab"
+            aria-controls="rejected-pane" aria-selected="false">
+            <i class="bi bi-slash-circle text-danger me-1"></i> مرفوضة
+            <span class="badge bg-danger rounded-pill ms-1">{{ grouped.rejected|length }}</span>
+        </button>
+    </li>
+    {% endif %}
+
+    {% if grouped.closed %}
+    <li class="nav-item" role="presentation">
+        <button class="nav-link {% if not grouped.active and not grouped.full and not grouped.pending_review and not grouped.pending_payment and not grouped.rejected and grouped.closed %}active{% endif %}" id="closed-tab"
+            data-bs-toggle="tab" data-bs-target="#closed-pane" type="button" role="tab"
+            aria-controls="closed-pane" aria-selected="false">
+            <i class="bi bi-x-circle text-dark me-1"></i> مغلقة
+            <span class="badge bg-dark rounded-pill ms-1">{{ grouped.closed|length }}</span>
+        </button>
+    </li>
+    {% endif %}
+</ul>
+
+<!-- Tab content panes -->
+<div class="tab-content" id="listingsTabContent">
+
+    {% if grouped.active %}
+    <div class="tab-pane fade {% if grouped.active %}show active{% endif %}" id="active-pane" role="tabpanel" aria-labelledby="active-tab">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for listing in grouped.active %}
+            {% include 'listings/_listing_card.html' with listing=listing %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if grouped.full %}
+    <div class="tab-pane fade {% if not grouped.active and grouped.full %}show active{% endif %}" id="full-pane" role="tabpanel" aria-labelledby="full-tab">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for listing in grouped.full %}
+            {% include 'listings/_listing_card.html' with listing=listing %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if grouped.pending_review %}
+    <div class="tab-pane fade {% if not grouped.active and not grouped.full and grouped.pending_review %}show active{% endif %}" id="pending-review-pane" role="tabpanel" aria-labelledby="pending-review-tab">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for listing in grouped.pending_review %}
+            {% include 'listings/_listing_card.html' with listing=listing %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if grouped.pending_payment %}
+    <div class="tab-pane fade {% if not grouped.active and not grouped.full and not grouped.pending_review and grouped.pending_payment %}show active{% endif %}" id="pending-payment-pane" role="tabpanel" aria-labelledby="pending-payment-tab">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for listing in grouped.pending_payment %}
+            {% include 'listings/_listing_card.html' with listing=listing %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if grouped.rejected %}
+    <div class="tab-pane fade {% if not grouped.active and not grouped.full and not grouped.pending_review and not grouped.pending_payment and grouped.rejected %}show active{% endif %}" id="rejected-pane" role="tabpanel" aria-labelledby="rejected-tab">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for listing in grouped.rejected %}
+            {% include 'listings/_listing_card.html' with listing=listing %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if grouped.closed %}
+    <div class="tab-pane fade {% if not grouped.active and not grouped.full and not grouped.pending_review and not grouped.pending_payment and not grouped.rejected and grouped.closed %}show active{% endif %}" id="closed-pane" role="tabpanel" aria-labelledby="closed-tab">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for listing in grouped.closed %}
+            {% include 'listings/_listing_card.html' with listing=listing %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+{% else %}
+<!-- Empty state with normal-sized button -->
+<div class="text-center border rounded-3 mx-auto mt-5 p-5 shadow-sm" style="max-width: 500px;">
+    <i class="bi bi-collection text-primary-custom" style="font-size: 3rem; opacity: 0.5;"></i>
+    <h5 class="mt-3 fw-bold">لا توجد إعلانات</h5>
+    <p class="text-muted mt-2 mb-4">لم تقم بإنشاء أي إعلانات حتى الآن.</p>
+    <a href="{% url 'listings:create' %}" class="btn btn-primary-custom btn-sm px-3 rounded-pill">
+        <i class="bi bi-plus-lg me-1"></i> أنشئ إعلانك الأول
+    </a>
+</div>
+{% endif %}
+{% endblock %}

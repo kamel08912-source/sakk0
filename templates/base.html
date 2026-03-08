@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SakanMatch{% endblock %}</title>
+    <!-- Bootstrap 5 RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts (Tajawal) -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'core:landing' %}">
+                <i class="bi bi-house-heart-fill fs-3 text-primary-custom" style="margin-left: 0.5rem;"></i>
+                SakanMatch
+            </a>
+            <button class="navbar-toggler border-0 shadow-none text-primary-custom" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-1"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- روابط التنقل الرئيسية - حسب الدور -->
+                <!-- Active tab detection using resolver_match -->
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    {% if user.is_authenticated %}
+
+                    {% if user.role == 'seeker' %}
+                    <!-- === باحث عن سكن === -->
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-bold {% if request.resolver_match.app_name == 'listings' %}active{% endif %}" href="{% url 'listings:list' %}">
+                            <i class="bi bi-search me-1"></i> تصفح الإعلانات
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-bold {% if request.resolver_match.app_name == 'join_requests' %}active{% endif %}" href="{% url 'join_requests:dashboard' %}">
+                            <i class="bi bi-send-check me-1"></i> طلباتي
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-bold {% if request.resolver_match.app_name == 'messaging' %}active{% endif %}" href="{% url 'messaging:thread_list' %}">
+                            <i class="bi bi-chat-dots me-1"></i> الرسائل
+                        </a>
+                    </li>
+
+                    {% elif user.role == 'resident_host' %}
+                    <!-- === مستضيف مقيم === -->
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-bold {% if request.resolver_match.app_name == 'listings' %}active{% endif %}" href="{% url 'listings:my_listings' %}">
+                            <i class="bi bi-collection me-1"></i> إعلاناتي
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-bold {% if request.resolver_match.app_name == 'join_requests' %}active{% endif %}" href="{% url 'join_requests:dashboard' %}">
+                            <i class="bi bi-person-check me-1"></i> إدارة الطلبات
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-bold {% if request.resolver_match.app_name == 'messaging' %}active{% endif %}" href="{% url 'messaging:thread_list' %}">
+                            <i class="bi bi-chat-dots me-1"></i> الرسائل
+                        </a>
+                    </li>
+
+                    {% elif user.role == 'property_owner' %}
+                    <!-- === مالك عقار === -->
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-bold {% if request.resolver_match.app_name == 'listings' %}active{% endif %}" href="{% url 'listings:my_listings' %}">
+                            <i class="bi bi-collection me-1"></i> إعلاناتي
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-bold {% if request.resolver_match.app_name == 'join_requests' %}active{% endif %}" href="{% url 'join_requests:dashboard' %}">
+                            <i class="bi bi-person-check me-1"></i> إدارة الطلبات
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-bold {% if request.resolver_match.app_name == 'messaging' %}active{% endif %}" href="{% url 'messaging:thread_list' %}">
+                            <i class="bi bi-chat-dots me-1"></i> الرسائل
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% endif %}
+                </ul>
+
+                <!-- الجانب الأيسر - أزرار الإجراءات -->
+                <ul class="navbar-nav align-items-lg-center gap-2">
+                    {% if user.is_authenticated %}
+
+                    <!-- جرس الإشعارات -->
+                    <li class="nav-item">
+                        <a class="nav-link position-relative fw-bold" href="{% url 'core:notifications' %}"
+                            data-bs-toggle="tooltip" title="الإشعارات">
+                            <i class="bi bi-bell fs-5 text-primary-custom"></i>
+                            {% if unread_notifications_count > 0 %}
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                style="font-size: 0.6rem;">
+                                {{ unread_notifications_count }}
+                            </span>
+                            {% endif %}
+                        </a>
+                    </li>
+
+                    <!-- زر إعلان جديد (مستضيف ومالك فقط) -->
+                    {% if user.role == 'resident_host' or user.role == 'property_owner' %}
+                    <li class="nav-item d-none d-lg-block">
+                        <a href="{% url 'listings:create' %}" class="btn btn-primary-custom btn-sm px-3 rounded-pill">
+                            <i class="bi bi-plus-lg"></i> إعلان جديد
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <!-- قائمة المستخدم المنسدلة -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center fw-bold" href="#" id="userDropdown"
+                            role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle fs-4 text-primary-custom" style="margin-left: 0.3rem;"></i>
+                            {{ user.first_name|default:user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2"
+                            aria-labelledby="userDropdown">
+                            <li>
+                                <h6 class="dropdown-header">{{ user.get_role_display }}</h6>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2" href="{% url 'profiles:view_profile' %}">
+                                    <i class="bi bi-person me-2"></i> الملف الشخصي
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2" href="{% url 'profiles:edit_profile' %}">
+                                    <i class="bi bi-pencil-square me-2"></i> تعديل الملف
+                                </a>
+                            </li>
+                            {% if user.is_gatekeeper_required %}
+                            <li>
+                                <a class="dropdown-item py-2" href="{% url 'profiles:questionnaire' %}">
+                                    <i class="bi bi-clipboard-check me-2"></i> تعديل التفضيلات
+                                </a>
+                            </li>
+                            {% endif %}
+                            <!-- رابط إعلان جديد للموبايل (مستضيف/مالك) -->
+                            {% if user.role == 'resident_host' or user.role == 'property_owner' %}
+                            <li class="d-lg-none">
+                                <a class="dropdown-item py-2" href="{% url 'listings:create' %}">
+                                    <i class="bi bi-plus-circle me-2"></i> إعلان جديد
+                                </a>
+                            </li>
+                            {% endif %}
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <form action="{% url 'accounts:logout' %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item text-danger py-2">
+                                        <i class="bi bi-box-arrow-left me-2"></i> تسجيل خروج
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-custom px-4 rounded-pill" href="{% url 'accounts:login' %}">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> دخول
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary-custom px-4 rounded-pill shadow-sm"
+                            href="{% url 'accounts:register' %}">
+                            <i class="bi bi-person-plus me-1"></i> حساب جديد
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show d-flex justify-content-between align-items-center shadow-sm rounded-3 mt-3 auto-dismiss-alert"
+            role="alert">
+            <div>{{ message }}</div>
+            <button type="button" class="btn-close position-relative p-2 m-0" data-bs-dismiss="alert"
+                aria-label="Close"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize tooltips
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(function () {
+            let alerts = document.querySelectorAll('.auto-dismiss-alert');
+            alerts.forEach(function (alert) {
+                let bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!-- Reusable listing card partial for my_listings page -->
+<!-- Expects: listing variable passed via include -->
+<div class="col">
+    <div class="card card-custom h-100">
+        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+            <span class="badge rounded-pill {% if listing.listing_type == 'full_unit' %}bg-secondary{% else %}bg-primary-custom{% endif %} px-3 py-2">
+                <i class="bi {% if listing.listing_type == 'full_unit' %}bi-house-door{% else %}bi-people{% endif %} me-1"></i>
+                {{ listing.get_listing_type_display }}
+            </span>
+
+            <!-- Status badge -->
+            {% if listing.status == 'pending_payment' %}
+            <span class="badge bg-warning text-dark rounded-pill px-3 py-2">
+                <i class="bi bi-credit-card me-1"></i> بانتظار الدفع
+            </span>
+            {% elif listing.status == 'pending_review' %}
+            <span class="badge bg-info rounded-pill px-3 py-2">
+                <i class="bi bi-hourglass-split me-1"></i> بانتظار المراجعة
+            </span>
+            {% elif listing.status == 'active' %}
+            <span class="badge bg-success rounded-pill px-3 py-2">
+                <i class="bi bi-check-circle me-1"></i> نشط
+            </span>
+            {% elif listing.status == 'full' %}
+            <span class="badge bg-danger rounded-pill px-3 py-2">
+                <i class="bi bi-people-fill me-1"></i> مكتمل
+            </span>
+            {% elif listing.status == 'closed' %}
+            <span class="badge bg-dark rounded-pill px-3 py-2">
+                <i class="bi bi-x-circle me-1"></i> مغلق
+            </span>
+            {% elif listing.status == 'rejected' %}
+            <span class="badge bg-danger rounded-pill px-3 py-2">
+                <i class="bi bi-slash-circle me-1"></i> مرفوض
+            </span>
+            {% endif %}
+        </div>
+
+        <div class="card-body p-4">
+            <h5 class="card-title fw-bold mb-3">{{ listing.title }}</h5>
+            <div class="d-flex align-items-center text-muted mb-3">
+                <i class="bi bi-geo-alt-fill text-danger me-2"></i>
+                <span class="fs-6">{{ listing.location }}</span>
+            </div>
+            <p class="card-text text-muted" style="display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                {{ listing.description }}
+            </p>
+
+            <div class="d-flex mt-4 gap-3 text-muted small">
+                <div><i class="bi bi-person-fill"></i> السعة: {{ listing.accepted_count }}/{{ listing.capacity }}</div>
+                <div><i class="bi bi-gender-ambiguous"></i> {{ listing.get_gender_restriction_display }}</div>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center p-3 px-4">
+            <div class="price-tag">
+                <strong class="text-primary-custom fs-4">{{ listing.price }}</strong>
+                <span class="text-muted small">ر.س / شهر</span>
+            </div>
+
+            <div class="d-flex gap-2 align-items-center">
+                {% if listing.status == 'pending_payment' %}
+                <a href="{% url 'listings:payment' listing.pk %}" class="btn btn-warning btn-sm px-4 rounded-pill">
+                    <i class="bi bi-credit-card me-1"></i> إتمام الدفع
+                </a>
+                {% else %}
+                <a href="{% url 'listings:detail' listing.pk %}" class="btn btn-outline-custom btn-sm px-4 rounded-pill">
+                    التفاصيل
+                </a>
+                {% endif %}
+
+                <!-- Delete button: only shown if listing has no join requests -->
+                {% if not listing.has_requests %}
+                <form action="{% url 'listings:delete' listing.pk %}" method="post"
+                    onsubmit="return confirm('هل أنت متأكد من حذف هذا الإعلان؟ لا يمكن التراجع عن هذا الإجراء.');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger btn-sm px-3 rounded-pill"
+                        data-bs-toggle="tooltip" title="حذف الإعلان">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
